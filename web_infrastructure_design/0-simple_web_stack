@@ -1,0 +1,8 @@
+Diagram: https://<your-upload-link>
+
+Summary:
+- www.foobar.com (A → 8.8.8.8)
+- Single server runs Nginx (web), App server (dynamic), App codebase, MySQL (DB)
+- Flow: User → DNS → 8.8.8.8 → Nginx → App → MySQL → Nginx → User
+- Protocols: TCP/IP + HTTP/HTTPS
+- Issues: SPOF, maintenance downtime, no scaling

@@ -1,0 +1,19 @@
+Diagram: <link to your whiteboard/photo>
+
+Why added:
+- HAProxy: spread load, resilience
+- 2x web/app: scale + redundancy
+- DB primary/replicas: write consistency + read scale
+
+LB:
+- Algorithm: round-robin (evenly cycles through backends)
+- Mode: Active-Active (both nodes serve traffic)
+
+DB cluster:
+- Primary: writes
+- Replicas: reads (eventual consistency)
+
+Issues:
+- SPOF: LB, DB Primary
+- Security: no firewall/HTTPS
+- No monitoring

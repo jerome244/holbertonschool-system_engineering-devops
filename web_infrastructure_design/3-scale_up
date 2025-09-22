@@ -1,0 +1,12 @@
+Diagram: <link>
+
+Added:
+- 1 server: extra capacity for split tiers
+- 2nd HAProxy: LB cluster (VRRP/keepalived) to remove SPOF
+- Split roles: web (Nginx), app (runtime), DB (MySQL) on separate machines
+  -> better isolation, targeted scaling, security boundaries
+
+Result:
+- Scale web or app tiers independently
+- LB cluster improves availability
+- DB tier optimized for storage & replication

@@ -1,0 +1,14 @@
+Diagram: <link>
+
+Added:
+- 3 firewalls: edge, LB->App, App->DB (least privilege)
+- HTTPS (SSL cert): encrypt/authenticate traffic
+- Monitoring clients: collect metrics/logs for LB, App, DB
+
+Monitoring QPS:
+- Use Nginx/HAProxy/app metrics; dashboard + alerts
+
+Issues:
+- LB TLS termination only -> plaintext inside unless re-encrypted
+- Single write MySQL -> write bottleneck & failover risk
+- Same components on all servers -> contention & larger blast radius
